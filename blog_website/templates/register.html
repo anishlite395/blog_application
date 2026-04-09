@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Register</title>
+    {% load static %}
+     <link rel="stylesheet" href="{% static 'css/register.css' %}" />
+</head>
+<body>
+    <div class="container">
+        <div class="form-box">
+            <h2>Create Account</h2>
+                <!-- Success and Error Messages-->
+                {% if messages %}
+                    {% for message in messages %}
+                        <div class="message">{{message}}</div>
+                    {% endfor %}
+                {% endif %}
+            <form method="post">
+                {% csrf_token %}
+                <!-- Non-field errors -->
+                {% if form.non_field_errors %}
+                    <div class="error">
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endif %}
+                <!-- Full Name -->
+                <div class="input-group">
+                    <label>Full Name</label>
+                    {{ form.full_name }}
+                    <span class="error">{{ form.full_name.errors }}</span>
+                </div>
+
+                <!-- Username -->
+                <div class="input-group">
+                    <label>Username</label>
+                    {{ form.username }}
+                    <span class="error">{{ form.username.errors }}</span>
+                </div>
+
+                <!-- Email -->
+                <div class="input-group">
+                    <label>Email</label>
+                    {{ form.email }}
+                    <span class="error">{{ form.email.errors }}</span>
+                </div>
+
+                <!-- Password -->
+                <div class="input-group">
+                    <label>Password</label>
+                    {{ form.password }}
+                    <span class="error">{{ form.password.errors }}</span>
+                </div>
+
+                <!-- Confirm Password -->
+                <div class="input-group">
+                    <label>Confirm Password</label>
+                    {{ form.confirm_password }}
+                    <span class="error">{{ form.confirm_password.errors }}</span>
+                </div>
+
+                <button type="submit">Register</button>
+            </form>
+
+             <p class="login-link">
+                Already have an account? <a href="{% url 'login' %}">Login</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
